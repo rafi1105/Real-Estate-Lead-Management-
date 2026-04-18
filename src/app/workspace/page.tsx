@@ -2155,7 +2155,7 @@ export default function WorkspacePage() {
   return (
     <div className="flex min-h-screen overflow-hidden bg-[#fdf9f3] font-body text-[#1c1c18]">
       <aside className="fixed left-0 top-0 flex h-screen w-64 flex-col gap-2 border-r border-[#0b2a47] bg-[#00152a] px-4 py-6 font-['Source_Sans_3'] tracking-normal shadow-[8px_0_24px_-18px_rgba(1,15,31,0.9)]">
-        <div className="mb-8 flex items-center gap-3 px-4">
+        <div className="mb-8 flex items-center gap-3 rounded-2xl border border-[#4c7aa4]/45 bg-[linear-gradient(140deg,rgba(49,102,150,0.35),rgba(8,30,53,0.2))] px-4 py-3 shadow-[0_16px_30px_-20px_rgba(2,20,38,0.95)] backdrop-blur-md">
           <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-[#00152a] text-lg font-bold text-white ring-1 ring-[#12395d]">
             <img
               alt={profileName}
@@ -2164,7 +2164,7 @@ export default function WorkspacePage() {
             />
           </div>
           <div>
-            <h2 className="font-heading text-xl font-bold text-[#1e486f]">{profileName}</h2>
+            <h2 className="font-heading text-xl font-bold text-[#ffff]">{profileName}</h2>
             <p className="text-xs text-[#6f95b9]">{profileRoleLabel}</p>
           </div>
         </div>
@@ -2177,8 +2177,8 @@ export default function WorkspacePage() {
               onClick={() => openTab(tab.tab)}
               className={
                 activeTab === tab.tab
-                  ? "flex items-center gap-3 rounded-xl bg-[#12395f] px-4 py-3 text-left font-bold text-[#82f4be] shadow-[0_8px_18px_-12px_rgba(0,0,0,0.8)] transition-all active:scale-95"
-                  : "flex items-center gap-3 rounded-xl px-4 py-3 text-left text-[#8da7c4] transition-all duration-200 hover:translate-x-1 hover:bg-[#07284a] hover:text-[#d4e7ff]"
+                  ? "flex items-center gap-3 rounded-xl border border-[#5f88ad]/45 bg-[linear-gradient(140deg,rgba(86,138,184,0.38),rgba(12,48,82,0.28))] px-4 py-3 text-left font-bold text-[#E16F38] shadow-[0_12px_20px_-14px_rgba(0,0,0,0.85)] backdrop-blur-md transition-all active:scale-95"
+                  : "flex items-center gap-3 rounded-xl border border-transparent bg-[rgba(11,43,73,0.12)] px-4 py-3 text-left text-[#8da7c4] backdrop-blur-sm transition-all duration-200 hover:translate-x-1 hover:border-[#4b79a0]/45 hover:bg-[linear-gradient(140deg,rgba(71,118,159,0.3),rgba(8,30,53,0.24))] hover:text-[#d4e7ff]"
               }
             >
               <AppIcon name={tab.icon} className="h-5 w-5" filled={activeTab === tab.tab} />
@@ -2206,8 +2206,8 @@ export default function WorkspacePage() {
               onClick={() => openTab(tab.tab)}
               className={
                 activeTab === tab.tab
-                  ? "flex w-full items-center gap-3 rounded-xl bg-[#12395f] px-4 py-3 text-left font-bold text-[#82f4be]"
-                  : "flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-[#8da7c4] transition-all duration-200 hover:translate-x-1 hover:bg-[#07284a] hover:text-[#d4e7ff]"
+                  ? "flex w-full items-center gap-3 rounded-xl border border-[#5f88ad]/45 bg-[linear-gradient(140deg,rgba(86,138,184,0.38),rgba(12,48,82,0.28))] px-4 py-3 text-left font-bold text-[#82f4be] shadow-[0_12px_20px_-14px_rgba(0,0,0,0.85)] backdrop-blur-md"
+                  : "flex w-full items-center gap-3 rounded-xl border border-transparent bg-[rgba(11,43,73,0.12)] px-4 py-3 text-left text-[#8da7c4] backdrop-blur-sm transition-all duration-200 hover:translate-x-1 hover:border-[#4b79a0]/45 hover:bg-[linear-gradient(140deg,rgba(71,118,159,0.3),rgba(8,30,53,0.24))] hover:text-[#d4e7ff]"
               }
             >
               <AppIcon name={tab.icon} className="h-5 w-5" filled={activeTab === tab.tab} />

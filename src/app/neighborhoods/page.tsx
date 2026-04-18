@@ -1,8 +1,11 @@
 import Link from "next/link";
+import mongoose from "mongoose";
 
+import { SiteHeader } from "@/components/common/SiteHeader";
 import { connectToDatabase } from "@/lib/mongodb";
 import { ListingModel } from "@/models/Listing";
 import { PropertyModel } from "@/models/Property";
+import styles from "./page.module.css";
 
 export const dynamic = "force-dynamic";
 
@@ -245,6 +248,26 @@ function formatCompact(value: number): string {
   }).format(value);
 }
 
+function toObjectIds(values: unknown[]): mongoose.Types.ObjectId[] {
+  const ids: mongoose.Types.ObjectId[] = [];
+
+  for (const value of values) {
+    if (value instanceof mongoose.Types.ObjectId) {
+      ids.push(value);
+      continue;
+    }
+
+    const normalized = toStringValue(value);
+    if (!normalized || !mongoose.Types.ObjectId.isValid(normalized)) {
+      continue;
+    }
+
+    ids.push(new mongoose.Types.ObjectId(normalized));
+  }
+
+  return ids;
+}
+
 async function loadNeighborhoodCards(): Promise<NeighborhoodCard[]> {
   try {
     await connectToDatabase();
@@ -259,7 +282,11 @@ async function loadNeighborhoodCards(): Promise<NeighborhoodCard[]> {
       return fallbackNeighborhoods;
     }
 
-    const propertyIds = properties.map((property) => property._id).filter(Boolean);
+    const propertyIds = toObjectIds(properties.map((property) => property._id));
+
+    if (!propertyIds.length) {
+      return fallbackNeighborhoods;
+    }
 
     const listings = (await ListingModel.find({ propertyId: { $in: propertyIds } })
       .select("propertyId listingStatus viewCount saveCount inquiryCount")
@@ -460,142 +487,110 @@ export default async function NeighborhoodsPage() {
       : 0;
 
   return (
-    <div className="min-h-screen bg-[#fdf9f3] font-body text-[#1c1c18]">
-      <header className="fixed top-0 z-50 w-full px-4 pt-3 md:px-6">
-        <div className="mx-auto flex h-16 w-full max-w-screen-2xl items-center justify-between rounded-[18px] border border-white/65 bg-white/48 px-5 shadow-[0_14px_38px_-14px_rgba(0,19,46,0.55)] ring-1 ring-[#a8bed8]/35 backdrop-blur-2xl md:px-7">
-          <Link href="/" className="font-heading text-[30px] font-bold leading-[0.8] tracking-[-0.03em] text-[#00152a]">
-            <span className="block">Architectural</span>
-            <span className="block">Curator</span>
-          </Link>
+    <div className={styles.page}>
+      <SiteHeader activePath="/neighborhoods" />
 
-          <nav className="hidden items-center gap-8 font-heading text-sm font-semibold tracking-tight md:flex lg:gap-10">
-            <Link href="/" className="rounded-full px-4 py-1.5 text-slate-600 transition-colors hover:bg-white/65 hover:text-[#00152a]">
-              Discover
-            </Link>
-            <Link href="/listings" className="rounded-full px-4 py-1.5 text-slate-600 transition-colors hover:bg-white/65 hover:text-[#00152a]">
-              Collections
-            </Link>
-            <Link href="/neighborhoods" className="rounded-full border border-white/80 bg-white/80 px-4 py-1.5 text-[#00152a] shadow-sm">
-              Neighborhoods
-            </Link>
-            <Link href="/workspace" className="rounded-full px-4 py-1.5 text-slate-600 transition-colors hover:bg-white/65 hover:text-[#00152a]">
-              Intelligence
-            </Link>
-          </nav>
-
-          <Link
-            href="/workspace"
-            className="hidden rounded-full border border-white/70 bg-white/50 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#384257] backdrop-blur-md transition-colors hover:bg-white/80 hover:text-[#00152a] lg:inline"
-          >
-            Agent Portal
-          </Link>
-        </div>
-      </header>
-
-      <main className="mx-auto max-w-screen-2xl px-4 pb-20 pt-24 md:px-6 md:pt-28">
-        <section className="rounded-[28px] border border-[#dde7f2] bg-[radial-gradient(circle_at_top_right,rgba(0,52,111,0.14),transparent_45%),linear-gradient(145deg,#ffffff,#f4f8fd)] p-6 shadow-[0_20px_45px_-28px_rgba(5,32,64,0.58)] md:p-10">
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-3xl">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#3a5270]">Neighborhood Atlas</p>
-              <h1 className="mt-3 font-heading text-4xl leading-[1.04] tracking-[-0.03em] text-[#00152a] md:text-[54px]">
+      <main className={styles.main}>
+        <section className={styles.heroSection}>
+          <div className={styles.heroTop}>
+            <div className={styles.heroCopy}>
+              <p className={styles.heroEyebrow}>Neighborhood Atlas</p>
+              <h1 className={styles.heroTitle}>
                 Explore Micro-Markets
-                <span className="block text-[#19497a]">Backed By Live Listing Signals</span>
+                <span className={styles.heroTitleAccent}>Backed By Live Listing Signals</span>
               </h1>
-              <p className="mt-4 max-w-2xl text-sm text-[#4e5c70] md:text-base">
+              <p className={styles.heroDescription}>
                 Every card reflects current inventory from MongoDB, including active count, pricing spread, freshness, and
                 demand behavior pulled from inquiry and save activity.
               </p>
             </div>
 
-            <div className="grid grid-cols-3 gap-3 text-center sm:gap-4">
-              <div className="rounded-2xl border border-white/75 bg-white/78 px-4 py-3">
-                <p className="text-[11px] uppercase tracking-[0.16em] text-[#6a788b]">Markets</p>
-                <p className="mt-1 font-heading text-2xl text-[#00152a]">{neighborhoods.length}</p>
+            <div className={styles.statsGrid}>
+              <div className={styles.statCard}>
+                <p className={styles.statLabel}>Markets</p>
+                <p className={styles.statValue}>{neighborhoods.length}</p>
               </div>
-              <div className="rounded-2xl border border-white/75 bg-white/78 px-4 py-3">
-                <p className="text-[11px] uppercase tracking-[0.16em] text-[#6a788b]">Live Listings</p>
-                <p className="mt-1 font-heading text-2xl text-[#00152a]">{formatCompact(liveListings)}</p>
+              <div className={styles.statCard}>
+                <p className={styles.statLabel}>Live Listings</p>
+                <p className={styles.statValue}>{formatCompact(liveListings)}</p>
               </div>
-              <div className="rounded-2xl border border-white/75 bg-white/78 px-4 py-3">
-                <p className="text-[11px] uppercase tracking-[0.16em] text-[#6a788b]">Avg Price</p>
-                <p className="mt-1 font-heading text-2xl text-[#00152a]">{formatCompact(averageListingPrice)}</p>
+              <div className={styles.statCard}>
+                <p className={styles.statLabel}>Avg Price</p>
+                <p className={styles.statValue}>{formatCompact(averageListingPrice)}</p>
               </div>
             </div>
           </div>
 
-          <div className="mt-7 flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.14em] text-[#5a6880]">
-            <span className="rounded-full border border-white/80 bg-white/75 px-3 py-1.5">{formatCompact(totalListings)} listings indexed</span>
-            <span className="rounded-full border border-white/80 bg-white/75 px-3 py-1.5">Demand scoring enabled</span>
-            <span className="rounded-full border border-white/80 bg-white/75 px-3 py-1.5">Verified inventory weighted</span>
+          <div className={styles.chipsRow}>
+            <span className={styles.chip}>{formatCompact(totalListings)} listings indexed</span>
+            <span className={styles.chip}>Demand scoring enabled</span>
+            <span className={styles.chip}>Verified inventory weighted</span>
           </div>
         </section>
 
-        <section className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <section className={styles.marketsGrid}>
           {neighborhoods.map((market) => (
-            <article
-              key={market.slug}
-              className="group overflow-hidden rounded-3xl border border-white/85 bg-white/82 shadow-[0_24px_55px_-32px_rgba(0,19,46,0.6)] backdrop-blur-md transition-transform duration-300 hover:-translate-y-1"
-            >
-              <div className="relative h-56 overflow-hidden">
+            <article key={market.slug} className={styles.marketCard}>
+              <div className={styles.marketMedia}>
                 <img
                   src={market.heroImage}
                   alt={market.heroAlt}
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className={styles.marketImage}
                 />
-                <div className="absolute inset-0 bg-linear-to-t from-[#00152a]/72 via-[#00152a]/16 to-transparent" />
-                <div className="absolute left-4 top-4 rounded-full border border-white/65 bg-white/22 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-md">
+                <div className={styles.marketOverlay} />
+                <div className={styles.demandBadge}>
                   {market.demandLabel}
                 </div>
-                <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+                <div className={styles.marketMediaFooter}>
                   <div>
-                    <p className="text-[11px] uppercase tracking-[0.15em] text-white/75">{market.locality}</p>
-                    <h2 className="font-heading text-2xl tracking-[-0.02em] text-white">{market.name}</h2>
+                    <p className={styles.marketLocality}>{market.locality}</p>
+                    <h2 className={styles.marketName}>{market.name}</h2>
                   </div>
-                  <div className="rounded-xl border border-white/45 bg-white/18 px-3 py-1 text-xs font-semibold text-white">
+                  <div className={styles.verifiedBadge}>
                     {market.verifiedShare}% verified
                   </div>
                 </div>
               </div>
 
-              <div className="space-y-4 p-5">
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-2xl border border-[#e7eef7] bg-[#f8fbff] px-3 py-2">
-                    <p className="text-[11px] uppercase tracking-[0.14em] text-[#6c7b90]">Listings</p>
-                    <p className="mt-1 text-lg font-semibold text-[#173355]">{market.totalListings}</p>
+              <div className={styles.marketBody}>
+                <div className={styles.metricsGrid}>
+                  <div className={styles.metricCard}>
+                    <p className={styles.metricLabel}>Listings</p>
+                    <p className={styles.metricValue}>{market.totalListings}</p>
                   </div>
-                  <div className="rounded-2xl border border-[#e7eef7] bg-[#f8fbff] px-3 py-2">
-                    <p className="text-[11px] uppercase tracking-[0.14em] text-[#6c7b90]">Live</p>
-                    <p className="mt-1 text-lg font-semibold text-[#173355]">{market.publishedListings}</p>
+                  <div className={styles.metricCard}>
+                    <p className={styles.metricLabel}>Live</p>
+                    <p className={styles.metricValue}>{market.publishedListings}</p>
                   </div>
-                  <div className="rounded-2xl border border-[#e7eef7] bg-[#f8fbff] px-3 py-2">
-                    <p className="text-[11px] uppercase tracking-[0.14em] text-[#6c7b90]">Avg Price</p>
-                    <p className="mt-1 text-lg font-semibold text-[#173355]">{formatCompact(market.averagePrice)}</p>
+                  <div className={styles.metricCard}>
+                    <p className={styles.metricLabel}>Avg Price</p>
+                    <p className={styles.metricValue}>{formatCompact(market.averagePrice)}</p>
                   </div>
-                  <div className="rounded-2xl border border-[#e7eef7] bg-[#f8fbff] px-3 py-2">
-                    <p className="text-[11px] uppercase tracking-[0.14em] text-[#6c7b90]">Avg Area</p>
-                    <p className="mt-1 text-lg font-semibold text-[#173355]">{Math.round(market.averageArea)} sqft</p>
+                  <div className={styles.metricCard}>
+                    <p className={styles.metricLabel}>Avg Area</p>
+                    <p className={styles.metricValue}>{Math.round(market.averageArea)} sqft</p>
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-[#e7eef7] bg-[#fbfdff] px-4 py-3">
-                  <p className="text-[11px] uppercase tracking-[0.14em] text-[#6c7b90]">Market Profile</p>
-                  <p className="mt-1 text-sm text-[#1d2f4a]">
-                    Dominant type: <span className="font-semibold">{market.dominantType}</span> | Primary intent:{" "}
-                    <span className="font-semibold">{market.topPurpose}</span>
+                <div className={styles.profileCard}>
+                  <p className={styles.profileLabel}>Market Profile</p>
+                  <p className={styles.profileText}>
+                    Dominant type: <span className={styles.profileStrong}>{market.dominantType}</span> | Primary intent:{" "}
+                    <span className={styles.profileStrong}>{market.topPurpose}</span>
                   </p>
-                  <p className="mt-1 text-sm text-[#1d2f4a]">
-                    Top amenity: <span className="font-semibold">{market.topAmenity}</span> | Freshness score:{" "}
-                    <span className="font-semibold">{market.freshnessScore}</span>
+                  <p className={styles.profileText}>
+                    Top amenity: <span className={styles.profileStrong}>{market.topAmenity}</span> | Freshness score:{" "}
+                    <span className={styles.profileStrong}>{market.freshnessScore}</span>
                   </p>
-                  <p className="mt-1 text-sm text-[#1d2f4a]">
-                    Price band: <span className="font-semibold">{formatCurrency(market.minPrice)}</span> to{" "}
-                    <span className="font-semibold">{formatCurrency(market.maxPrice || market.averagePrice)}</span>
+                  <p className={styles.profileText}>
+                    Price band: <span className={styles.profileStrong}>{formatCurrency(market.minPrice)}</span> to{" "}
+                    <span className={styles.profileStrong}>{formatCurrency(market.maxPrice || market.averagePrice)}</span>
                   </p>
                 </div>
 
                 <Link
                   href={`/listings?q=${encodeURIComponent(market.listingQuery)}`}
-                  className="inline-flex w-full items-center justify-center rounded-xl border border-[#2d5687]/25 bg-[#0f2f53] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#163d69]"
+                  className={styles.exploreLink}
                 >
                   Explore {market.name} Listings
                 </Link>

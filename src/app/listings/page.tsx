@@ -4,7 +4,9 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 
+import { SiteHeader } from "@/components/common/SiteHeader";
 import { apiRequest } from "@/lib/client/api";
+import styles from "./page.module.css";
 
 type BackendPropertyType =
   | "apartment"
@@ -191,6 +193,10 @@ const fallbackListings: Listing[] = [
 
 const fallbackImages = fallbackListings.map((listing) => listing.image);
 
+const mapLocationBackgroundImages = [
+  "/GoogleMapTA.webp",
+];
+
 const mapSlots = [
   { top: "24%", left: "40%" },
   { top: "38%", left: "61%" },
@@ -198,6 +204,12 @@ const mapSlots = [
   { top: "27%", left: "68%" },
   { top: "44%", left: "46%" },
   { top: "62%", left: "54%" },
+  { top: "19%", left: "57%" },
+  { top: "33%", left: "26%" },
+  { top: "48%", left: "72%" },
+  { top: "58%", left: "41%" },
+  { top: "68%", left: "28%" },
+  { top: "72%", left: "63%" },
 ];
 
 const propertyTypeFilters: Array<{ value: FilterPropertyType; label: string }> = [
@@ -318,7 +330,7 @@ type HeartIconProps = {
   filled?: boolean;
 };
 
-function IconTune({ className = "h-5 w-5" }: BaseIconProps) {
+function IconTune({ className = styles.icon20 }: BaseIconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
       <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
@@ -329,7 +341,7 @@ function IconTune({ className = "h-5 w-5" }: BaseIconProps) {
   );
 }
 
-function IconHeart({ className = "h-5 w-5", filled = false }: HeartIconProps) {
+function IconHeart({ className = styles.icon20, filled = false }: HeartIconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
       <path
@@ -344,7 +356,7 @@ function IconHeart({ className = "h-5 w-5", filled = false }: HeartIconProps) {
   );
 }
 
-function IconLocation({ className = "h-4.5 w-4.5" }: BaseIconProps) {
+function IconLocation({ className = styles.icon18 }: BaseIconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
       <path
@@ -359,7 +371,7 @@ function IconLocation({ className = "h-4.5 w-4.5" }: BaseIconProps) {
   );
 }
 
-function IconBed({ className = "h-4.5 w-4.5" }: BaseIconProps) {
+function IconBed({ className = styles.icon18 }: BaseIconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
       <path d="M4 11h16v6H4z" stroke="currentColor" strokeWidth="1.8" />
@@ -373,7 +385,7 @@ function IconBed({ className = "h-4.5 w-4.5" }: BaseIconProps) {
   );
 }
 
-function IconBath({ className = "h-4.5 w-4.5" }: BaseIconProps) {
+function IconBath({ className = styles.icon18 }: BaseIconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
       <path d="M4 12h16v3a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-3Z" stroke="currentColor" strokeWidth="1.8" />
@@ -382,7 +394,7 @@ function IconBath({ className = "h-4.5 w-4.5" }: BaseIconProps) {
   );
 }
 
-function IconArea({ className = "h-4.5 w-4.5" }: BaseIconProps) {
+function IconArea({ className = styles.icon18 }: BaseIconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
       <path d="M5 5h14v14H5z" stroke="currentColor" strokeWidth="1.8" />
@@ -391,7 +403,7 @@ function IconArea({ className = "h-4.5 w-4.5" }: BaseIconProps) {
   );
 }
 
-function IconFilter({ className = "h-5 w-5" }: BaseIconProps) {
+function IconFilter({ className = styles.icon20 }: BaseIconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
       <path d="M4 6h16l-6 7v5l-4-2v-3L4 6Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
@@ -399,7 +411,7 @@ function IconFilter({ className = "h-5 w-5" }: BaseIconProps) {
   );
 }
 
-function IconMap({ className = "h-5 w-5" }: BaseIconProps) {
+function IconMap({ className = styles.icon20 }: BaseIconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
       <path d="M4 6.5 9.5 4l5 2 5.5-2v13.5L14.5 20l-5-2L4 20V6.5Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
@@ -408,7 +420,7 @@ function IconMap({ className = "h-5 w-5" }: BaseIconProps) {
   );
 }
 
-function IconChat({ className = "h-5 w-5" }: BaseIconProps) {
+function IconChat({ className = styles.icon20 }: BaseIconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
       <path
@@ -421,7 +433,7 @@ function IconChat({ className = "h-5 w-5" }: BaseIconProps) {
   );
 }
 
-function IconPlus({ className = "h-5 w-5" }: BaseIconProps) {
+function IconPlus({ className = styles.icon20 }: BaseIconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
       <path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
@@ -429,7 +441,7 @@ function IconPlus({ className = "h-5 w-5" }: BaseIconProps) {
   );
 }
 
-function IconMinus({ className = "h-5 w-5" }: BaseIconProps) {
+function IconMinus({ className = styles.icon20 }: BaseIconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
       <path d="M5 12h14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
@@ -437,7 +449,7 @@ function IconMinus({ className = "h-5 w-5" }: BaseIconProps) {
   );
 }
 
-function IconTarget({ className = "h-5 w-5" }: BaseIconProps) {
+function IconTarget({ className = styles.icon20 }: BaseIconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
       <circle cx="12" cy="12" r="7" stroke="currentColor" strokeWidth="1.8" />
@@ -447,7 +459,7 @@ function IconTarget({ className = "h-5 w-5" }: BaseIconProps) {
   );
 }
 
-function IconClose({ className = "h-4 w-4" }: BaseIconProps) {
+function IconClose({ className = styles.icon16 }: BaseIconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
       <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
@@ -466,9 +478,11 @@ export default function ListingsPage() {
   const [sortMode, setSortMode] = useState<SortMode>("newest");
   const [favorites, setFavorites] = useState<string[]>([]);
   const [savedOnly, setSavedOnly] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
   const [mapZoom, setMapZoom] = useState(1);
   const [activeMapListingId, setActiveMapListingId] = useState("");
   const [showMapCard, setShowMapCard] = useState(true);
+  const [mapBackgroundSeed, setMapBackgroundSeed] = useState(0);
   const [notice, setNotice] = useState("");
 
   const [allListings, setAllListings] = useState<Listing[]>([]);
@@ -508,6 +522,7 @@ export default function ListingsPage() {
 
         const mapped = response.data.map((item, index) => mapBackendListing(item, index));
         setAllListings(mapped);
+        setMapBackgroundSeed(Math.floor(Math.random() * mapLocationBackgroundImages.length));
       } catch (error) {
         if (controller.signal.aborted) {
           return;
@@ -516,6 +531,7 @@ export default function ListingsPage() {
         console.error("Failed to load listings from backend", error);
         setBackendError("MongoDB is not available. Showing local fallback listings.");
         setAllListings(fallbackListings);
+        setMapBackgroundSeed(Math.floor(Math.random() * mapLocationBackgroundImages.length));
       } finally {
         if (!controller.signal.aborted) {
           setLoading(false);
@@ -561,24 +577,64 @@ export default function ListingsPage() {
     return sorted;
   }, [activeAmenities, activePropertyType, allListings, favorites, locationQuery, minBedrooms, priceCap, savedOnly, sortMode]);
 
-  const mapListings = useMemo(() => filteredListings.slice(0, 3), [filteredListings]);
+  const listingsPerPage = viewMode === "cards" ? 6 : 12;
+
+  const totalPages = Math.max(1, Math.ceil(filteredListings.length / listingsPerPage));
+  const safeCurrentPage = Math.min(currentPage, totalPages);
+  const startListingIndex = (safeCurrentPage - 1) * listingsPerPage;
+  const endListingIndex = startListingIndex + listingsPerPage;
+
+  const paginatedListings = useMemo(
+    () => filteredListings.slice(startListingIndex, endListingIndex),
+    [filteredListings, startListingIndex, endListingIndex],
+  );
+
+  const mapListings = useMemo(() => paginatedListings.slice(0, 8), [paginatedListings]);
+
+  const resolvedMapListingId =
+    mapListings.find((listing) => listing.id === activeMapListingId)?.id || mapListings[0]?.id || "";
 
   const activeMapListing =
-    mapListings.find((listing) => listing.id === activeMapListingId) || mapListings[0] || null;
+    mapListings.find((listing) => listing.id === resolvedMapListingId) || null;
 
-  useEffect(() => {
-    if (mapListings.length === 0) {
-      setShowMapCard(false);
-      setActiveMapListingId("");
-      return;
+  const shouldForceOpenMapCard =
+    mapListings.length > 0 && resolvedMapListingId !== activeMapListingId;
+
+  const isMapCardVisible = showMapCard || shouldForceOpenMapCard;
+
+  const activeMapBackgroundImage =
+    mapLocationBackgroundImages[
+      (mapBackgroundSeed + safeCurrentPage - 1) % mapLocationBackgroundImages.length
+    ];
+
+  const pageStartLabel = filteredListings.length === 0 ? 0 : startListingIndex + 1;
+  const pageEndLabel = Math.min(endListingIndex, filteredListings.length);
+
+  const visiblePageNumbers = useMemo(() => {
+    if (totalPages <= 1) {
+      return [1];
     }
 
-    const isActiveStillVisible = mapListings.some((listing) => listing.id === activeMapListingId);
-    if (!isActiveStillVisible) {
-      setActiveMapListingId(mapListings[0].id);
-      setShowMapCard(true);
+    const maxVisiblePages = 5;
+    if (totalPages <= maxVisiblePages) {
+      return Array.from({ length: totalPages }, (_, index) => index + 1);
     }
-  }, [activeMapListingId, mapListings]);
+
+    let startPage = Math.max(1, safeCurrentPage - 2);
+    let endPage = startPage + maxVisiblePages - 1;
+
+    if (endPage > totalPages) {
+      endPage = totalPages;
+      startPage = endPage - maxVisiblePages + 1;
+    }
+
+    return Array.from({ length: endPage - startPage + 1 }, (_, index) => startPage + index);
+  }, [safeCurrentPage, totalPages]);
+
+  const goToPage = (page: number) => {
+    const clampedPage = Math.min(totalPages, Math.max(1, page));
+    setCurrentPage(clampedPage);
+  };
 
   useEffect(() => {
     if (!notice) {
@@ -590,6 +646,7 @@ export default function ListingsPage() {
   }, [notice]);
 
   const toggleAmenity = (amenity: string) => {
+    setCurrentPage(1);
     setActiveAmenities((current) => {
       if (current.includes(amenity)) {
         return current.filter((item) => item !== amenity);
@@ -614,12 +671,14 @@ export default function ListingsPage() {
     setMinBedrooms(0);
     setActiveAmenities([]);
     setSavedOnly(false);
+    setCurrentPage(1);
     setSortMode("newest");
     setViewMode("cards");
     setNotice("Filters reset");
   };
 
   const toggleSavedFilter = () => {
+    setCurrentPage(1);
     setSavedOnly((current) => {
       const next = !current;
       setNotice(next ? "Showing saved properties" : "Showing all properties");
@@ -631,121 +690,97 @@ export default function ListingsPage() {
   const maxPriceLabel = priceCap >= 1000 ? `$${(priceCap / 1000).toFixed(0)}M` : `$${priceCap}k`;
 
   return (
-    <div className="bg-[#fdf9f3] text-[#1c1c18] font-body">
+    <div className={styles.page}>
       {notice && (
-        <div className="fixed right-5 top-22 z-60 rounded-lg border border-[#8ab1d9]/45 bg-white/96 px-4 py-2 text-xs font-bold uppercase tracking-[0.12em] text-[#1a3a5a] shadow-lg backdrop-blur">
+        <div className={styles.noticeToast}>
           {notice}
         </div>
       )}
 
-      <header className="fixed top-0 z-50 w-full px-4 pt-3 md:px-6">
-        <div
-          className="mx-auto flex h-16 w-full max-w-screen-2xl items-center justify-between overflow-hidden rounded-[18px] border border-white/85 bg-white/58 px-4 shadow-[0_14px_36px_-14px_rgba(0,19,46,0.52)] ring-1 ring-[#9bb6d2]/45 backdrop-blur-2xl md:px-6"
-          style={{
-            backgroundImage:
-              "linear-gradient(120deg, rgba(255,255,255,0.78), rgba(242,248,255,0.62))",
-          }}
-        >
-          <Link href="/" className="font-heading text-[28px] font-bold leading-[0.84] tracking-[-0.03em] text-[#00152a]">
-            <span className="block">Architectural</span>
-            <span className="block">Curator</span>
-          </Link>
-
-          <nav className="hidden items-center gap-3 font-heading text-sm font-semibold tracking-tight md:flex lg:gap-6">
-            <Link href="/" className="rounded-full px-3 py-1.5 text-[#244564] transition-colors hover:bg-white/78 hover:text-[#00152a]">
-              Discover
-            </Link>
-            <Link href="/listings" className="rounded-full border border-white/90 bg-white/92 px-4 py-1.5 text-[#00152a] shadow-sm">
-              Listings
-            </Link>
-            <Link href="/neighborhoods" className="rounded-full px-4 py-1.5 text-slate-600 transition-colors hover:bg-white/65 hover:text-[#00152a]">
-              Neighborhoods
-            </Link>
-            <Link href="/workspace" className="rounded-full px-3 py-1.5 text-[#244564] transition-colors hover:bg-white/78 hover:text-[#00152a]">
-              Intelligence
-            </Link>
-          </nav>
-
-          <div className="flex items-center gap-2 md:gap-3">
+      <SiteHeader
+        activePath="/listings"
+        rightSlot={(
+          <>
             <button
               onClick={toggleSavedFilter}
-              className={`flex h-10 w-10 items-center justify-center rounded-lg border transition ${
-                savedOnly
-                  ? "border-[#173b64] bg-[#173b64] text-white"
-                  : "border-white/80 bg-white/68 text-[#234562] hover:bg-white/90"
-              }`}
+              className={`${styles.savedToggle} ${savedOnly ? styles.savedToggleActive : ""}`}
               aria-label="Toggle saved listings"
             >
-              <IconTune className="h-4.5 w-4.5" />
+              <IconTune />
             </button>
             <button
-              onClick={() => setNotice(`Saved search with ${filteredListings.length} properties`) }
-              className="rounded-md border border-[#2f4f78]/60 bg-[#0e2a4e]/90 px-4 py-2.5 text-xs font-bold uppercase tracking-[0.15em] text-white shadow-[0_8px_22px_-10px_rgba(14,42,78,0.75)] transition hover:bg-[#102a43]"
+              onClick={() => setNotice(`Saved search with ${filteredListings.length} properties`)}
+              className={`${styles.saveSearchButton} ${styles.glassFx}`}
             >
-              Save Search
+              <span className={styles.glassFxLabel}>Save Search</span>
             </button>
-          </div>
-        </div>
-      </header>
+          </>
+        )}
+      />
 
-      <main className="mx-auto px-4 pb-20 pt-24 md:px-6 md:pt-28">
-        <div className="grid gap-6 lg:grid-cols-[250px_minmax(0,1fr)_350px] xl:grid-cols-[280px_minmax(0,1fr)_430px]">
-          <aside className="hidden h-fit rounded-2xl border border-[#ded8cd] bg-[#f7f3ed]/88 p-5 shadow-[0_14px_32px_-22px_rgba(34,41,49,0.3)] backdrop-blur lg:sticky lg:top-28 lg:block xl:p-6">
-            <div className="mb-7">
-              <h2 className="font-heading text-[34px] font-bold tracking-tight text-[#00152a]">Refine Gallery</h2>
-              <p className="mt-1 text-xs font-bold uppercase tracking-[0.24em] text-[#5e6a79]">
+      <main className={styles.main}>
+        <div className={styles.layoutGrid}>
+          <aside className={styles.filtersAside}>
+            <div className={styles.filtersHeader}>
+              <h2 className={styles.filtersTitle}>Refine Gallery</h2>
+              <p className={styles.filtersStats}>
                 {loading && allListings.length === 0 ? "Loading..." : `${filteredListings.length} Properties Found`}
               </p>
-              <p className={`mt-2 text-[11px] font-bold uppercase tracking-[0.13em] ${backendError ? "text-[#b45309]" : "text-[#466485]"}`}>
+              <p className={`${styles.filtersStatus} ${backendError ? styles.filtersStatusError : styles.filtersStatusOk}`}>
                 {backendError ? backendError : "Connected to MongoDB listings"}
               </p>
             </div>
 
-            <div className="space-y-6">
-              <div>
-                <label htmlFor="location-input" className="mb-2 block text-xs font-bold uppercase tracking-[0.14em] text-[#506177]">
+            <div className={styles.filterSections}>
+              <div className={styles.filterGroup}>
+                <label htmlFor="location-input" className={styles.filterLabel}>
                   Location
                 </label>
                 <input
                   id="location-input"
                   value={locationQuery}
-                  onChange={(event) => setLocationQuery(event.target.value)}
-                  className="w-full rounded-md border border-[#d6d0c5] bg-white px-3 py-2.5 text-sm text-[#1b3451] focus:border-[#7799c2] focus:outline-none"
+                  onChange={(event) => {
+                    setCurrentPage(1);
+                    setLocationQuery(event.target.value);
+                  }}
+                  className={styles.filterInput}
                   placeholder="Search city or neighborhood"
                 />
               </div>
 
-              <div>
-                <p className="mb-3 text-[26px] font-bold tracking-tight text-[#00152a]">Price Range</p>
+              <div className={styles.filterGroup}>
+                <p className={styles.filterGroupTitle}>Price Range</p>
                 <input
                   type="range"
                   min={500}
                   max={50000}
                   step={250}
                   value={priceCap}
-                  onChange={(event) => setPriceCap(Number(event.target.value))}
-                  className="w-full accent-[#00152a]"
+                  onChange={(event) => {
+                    setCurrentPage(1);
+                    setPriceCap(Number(event.target.value));
+                  }}
+                  className={styles.priceRangeInput}
                 />
-                <div className="mt-2 flex items-center justify-between text-sm font-semibold text-[#506177]">
+                <div className={styles.priceRangeValues}>
                   <span>$500k</span>
                   <span>{maxPriceLabel}</span>
                 </div>
               </div>
 
-              <div>
-                <p className="mb-3 text-[26px] font-bold tracking-tight text-[#00152a]">Property Type</p>
-                <div className="grid grid-cols-3 gap-2">
+              <div className={styles.filterGroup}>
+                <p className={styles.filterGroupTitle}>Property Type</p>
+                <div className={styles.typeGrid}>
                   {propertyTypeFilters.map((type) => {
                     const isActive = activePropertyType === type.value;
                     return (
                       <button
                         key={type.value}
-                        onClick={() => setActivePropertyType(type.value)}
-                        className={`rounded-md px-2 py-2 text-xs font-bold tracking-wide transition ${
-                          isActive
-                            ? "bg-[#001c3d] text-white"
-                            : "bg-white text-[#23384f] hover:bg-[#ece7dd]"
-                        }`}
+                        onClick={() => {
+                          setCurrentPage(1);
+                          setActivePropertyType(type.value);
+                        }}
+                        className={`${styles.filterOptionButton} ${isActive ? styles.filterOptionButtonActive : ""}`}
                       >
                         {type.label}
                       </button>
@@ -754,20 +789,19 @@ export default function ListingsPage() {
                 </div>
               </div>
 
-              <div>
-                <p className="mb-3 text-[26px] font-bold tracking-tight text-[#00152a]">Bedrooms</p>
-                <div className="grid grid-cols-4 gap-2">
+              <div className={styles.filterGroup}>
+                <p className={styles.filterGroupTitle}>Bedrooms</p>
+                <div className={styles.bedroomGrid}>
                   {bedroomOptions.map((option) => {
                     const isActive = minBedrooms === option;
                     return (
                       <button
                         key={option}
-                        onClick={() => setMinBedrooms(option)}
-                        className={`rounded-md px-2 py-2 text-xs font-bold transition ${
-                          isActive
-                            ? "bg-[#001c3d] text-white"
-                            : "bg-white text-[#23384f] hover:bg-[#ece7dd]"
-                        }`}
+                        onClick={() => {
+                          setCurrentPage(1);
+                          setMinBedrooms(option);
+                        }}
+                        className={`${styles.filterOptionButton} ${isActive ? styles.filterOptionButtonActive : ""}`}
                       >
                         {option === 0 ? "Any" : `${option}+`}
                       </button>
@@ -776,20 +810,20 @@ export default function ListingsPage() {
                 </div>
               </div>
 
-              <div>
-                <p className="mb-3 text-[26px] font-bold tracking-tight text-[#00152a]">Amenities</p>
-                <div className="space-y-3">
+              <div className={styles.filterGroup}>
+                <p className={styles.filterGroupTitle}>Amenities</p>
+                <div className={styles.amenityList}>
                   {amenityFilters.map((amenity) => {
                     const checked = activeAmenities.includes(amenity);
                     return (
-                      <label key={amenity} className="flex cursor-pointer items-center gap-3 text-[#3d4f65]">
+                      <label key={amenity} className={styles.amenityLabel}>
                         <input
                           type="checkbox"
                           checked={checked}
                           onChange={() => toggleAmenity(amenity)}
-                          className="h-4.5 w-4.5 accent-[#001c3d]"
+                          className={styles.amenityCheckbox}
                         />
-                        <span className="text-lg leading-none">{amenity}</span>
+                        <span className={styles.amenityText}>{amenity}</span>
                       </label>
                     );
                   })}
@@ -798,55 +832,56 @@ export default function ListingsPage() {
 
               <button
                 onClick={clearAllFilters}
-                className="w-full rounded-md bg-[#e0ddd7] px-4 py-3 text-xs font-bold uppercase tracking-[0.2em] text-[#001c3d] transition hover:bg-[#d2cec7]"
+                className={styles.clearFiltersButton}
               >
                 Clear All
               </button>
             </div>
           </aside>
 
-          <section className="min-w-0">
-            <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-[#d8d4ce] pb-4">
+          <section className={styles.listingsSection}>
+            <div className={styles.listingsHeader}>
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#e16f38]">Market Active</p>
-                <h1 className="mt-2 font-heading text-4xl font-bold tracking-tight text-[#00152a] md:text-5xl">
+                <p className={styles.marketEyebrow}>Market Active</p>
+                <h1 className={styles.marketTitle}>
                   {filteredListings.length} Curated Listings in {marketLabel}
                 </h1>
               </div>
 
-              <div className="flex items-center gap-2 rounded-lg bg-[#efe9df] p-1">
+              <div className={styles.viewModeToggle}>
                 <button
-                  onClick={() => setViewMode("cards")}
-                  className={`rounded-md px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] ${
-                    viewMode === "cards"
-                      ? "bg-white text-[#00152a]"
-                      : "text-[#64768f]"
-                  }`}
+                  onClick={() => {
+                    setCurrentPage(1);
+                    setViewMode("cards");
+                  }}
+                  className={`${styles.viewModeButton} ${viewMode === "cards" ? styles.viewModeButtonActive : ""}`}
                 >
                   Cards
                 </button>
                 <button
-                  onClick={() => setViewMode("compact")}
-                  className={`rounded-md px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] ${
-                    viewMode === "compact"
-                      ? "bg-white text-[#00152a]"
-                      : "text-[#64768f]"
-                  }`}
+                  onClick={() => {
+                    setCurrentPage(1);
+                    setViewMode("compact");
+                  }}
+                  className={`${styles.viewModeButton} ${viewMode === "compact" ? styles.viewModeButtonActive : ""}`}
                 >
                   Compact
                 </button>
               </div>
             </div>
 
-            <div className="mb-4 flex items-center justify-between">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#60748d]">
+            <div className={styles.listingsMetaRow}>
+              <p className={styles.favoritesCount}>
                 Favorites: {favorites.length}
               </p>
 
               <select
                 value={sortMode}
-                onChange={(event) => setSortMode(event.target.value as SortMode)}
-                className="rounded-md border border-[#d7d0c5] bg-white px-3 py-2 text-xs font-bold uppercase tracking-[0.12em] text-[#3d4f65] focus:border-[#7698c0] focus:outline-none"
+                onChange={(event) => {
+                  setCurrentPage(1);
+                  setSortMode(event.target.value as SortMode);
+                }}
+                className={styles.sortSelect}
               >
                 <option value="newest">Newest</option>
                 <option value="price-high">Price: High to Low</option>
@@ -855,48 +890,45 @@ export default function ListingsPage() {
             </div>
 
             {loading && allListings.length === 0 ? (
-              <div className="rounded-2xl border border-[#e2dcd2] bg-white/80 p-8 text-center">
-                <p className="text-sm font-semibold text-[#40566f]">Loading live listings from MongoDB...</p>
+              <div className={styles.loadingCard}>
+                <p className={styles.loadingText}>Loading live listings from MongoDB...</p>
               </div>
             ) : filteredListings.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-[#cad5e2] bg-white/80 p-10 text-center">
-                <p className="text-sm font-semibold text-[#40566f]">No listings match the current filters.</p>
+              <div className={styles.emptyCard}>
+                <p className={styles.emptyText}>No listings match the current filters.</p>
                 <button
                   onClick={clearAllFilters}
-                  className="mt-4 rounded-md bg-[#001c3d] px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-white"
+                  className={styles.resetFiltersButton}
                 >
                   Reset Filters
                 </button>
               </div>
             ) : (
-              <div className={viewMode === "cards" ? "space-y-6" : "space-y-3"}>
-                {filteredListings.map((listing, index) => {
+              <div className={viewMode === "cards" ? styles.cardsStack : styles.compactStack}>
+                {paginatedListings.map((listing, index) => {
                   const isFavorite = favorites.includes(listing.id);
+                  const amenityPreview = listing.amenities.slice(0, 2);
 
                   if (viewMode === "compact") {
                     return (
-                      <article key={listing.id} className="rounded-xl border border-[#e2dcd2] bg-white p-3 shadow-[0_12px_24px_-20px_rgba(0,21,42,0.45)]">
-                        <div className="grid grid-cols-[98px_minmax(0,1fr)_auto] items-center gap-3">
-                          <img alt={listing.title} className="h-18 w-full rounded-lg object-cover" src={listing.image} />
-                          <div className="min-w-0">
-                            <h2 className="truncate font-heading text-lg font-bold text-[#00152a]">{listing.title}</h2>
-                            <p className="truncate text-sm text-[#4f627a]">{listing.location}</p>
-                            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#70839a]">
-                              {listing.propertyType} - {formatDaysAgo(listing.daysAgo)}
+                      <article key={listing.id} className={styles.compactCard}>
+                        <div className={styles.compactCardGrid}>
+                          <img alt={listing.title} className={styles.compactImage} src={listing.image} />
+                          <div className={styles.compactInfo}>
+                            <h2 className={styles.compactTitle}>{listing.title}</h2>
+                            <p className={styles.compactLocation}>{listing.location}</p>
+                            <p className={styles.compactMeta}>
+                              {listing.propertyType} | {formatDaysAgo(listing.daysAgo)}
                             </p>
                           </div>
-                          <div className="flex items-center gap-2">
-                            <p className="font-numeric text-lg font-semibold text-[#001c3d]">{listing.price}</p>
+                          <div className={styles.compactActions}>
+                            <p className={styles.compactPrice}>{listing.price}</p>
                             <button
                               onClick={() => toggleFavorite(listing.id)}
-                              className={`rounded-lg p-2 ${
-                                isFavorite
-                                  ? "bg-[#001c3d] text-white"
-                                  : "bg-[#f0ece3] text-[#344a62]"
-                              }`}
+                              className={`${styles.compactFavoriteButton} ${isFavorite ? styles.compactFavoriteActive : styles.compactFavoriteInactive}`}
                               aria-label="Toggle favorite"
                             >
-                              <IconHeart className="h-4 w-4" filled={isFavorite} />
+                              <IconHeart className={styles.icon16} filled={isFavorite} />
                             </button>
                           </div>
                         </div>
@@ -905,89 +937,108 @@ export default function ListingsPage() {
                   }
 
                   return (
-                    <article key={listing.id} className="overflow-hidden rounded-2xl border border-[#e2dcd2] bg-white shadow-[0_20px_44px_-28px_rgba(0,21,42,0.35)]">
-                      <div className="grid lg:grid-cols-[minmax(330px,46%)_1fr]">
-                        <Link href={`/listings/${listing.id}`} className="relative block h-80 sm:h-96 lg:h-full">
-                          <img alt={listing.title} className="h-full w-full object-cover" src={listing.image} />
-                          <div className="absolute left-5 top-5 flex items-center gap-2">
-                            <span className={`rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.15em] ${
-                              listing.verified
-                                ? "bg-[#9ff5c1] text-[#0d7346]"
-                                : "bg-[#ffe2d5] text-[#8b3508]"
-                            }`}>
+                    <article key={listing.id} className={styles.listingCard}>
+                      <div className={`${styles.listingCardGrid} ${styles.glassFx} ${styles.glassFxCard}`}>
+                        <Link href={`/listings/${listing.id}`} className={styles.listingMediaLink}>
+                          <img
+                            alt={listing.title}
+                            className={styles.listingImage}
+                            src={listing.image}
+                          />
+                          <div className={styles.listingImageOverlay} />
+
+                          <div className={styles.listingTopBadges}>
+                            <span className={`${styles.listingBadge} ${listing.verified ? styles.listingBadgeVerified : styles.listingBadgePending}`}>
                               {listing.verified ? "Verified" : "Pending"}
                             </span>
                             {index === 0 && (
-                              <span className="rounded-full bg-[#ffd9c8] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.15em] text-[#5a1f05]">
+                              <span className={styles.listingNewBadge}>
                                 New Acquisition
                               </span>
                             )}
                           </div>
+
                           <button
                             onClick={(event) => {
                               event.preventDefault();
                               toggleFavorite(listing.id);
                             }}
-                            className={`absolute bottom-5 right-5 flex h-12 w-12 items-center justify-center rounded-2xl shadow-[0_16px_20px_-16px_rgba(0,0,0,0.45)] backdrop-blur ${
-                              isFavorite
-                                ? "bg-[#001c3d] text-white"
-                                : "bg-white/92 text-[#152844]"
-                            }`}
+                            className={`${styles.listingHeartButton} ${isFavorite ? styles.listingHeartActive : styles.listingHeartInactive}`}
                             aria-label="Toggle favorite"
                           >
-                            <IconHeart className="h-5 w-5" filled={isFavorite} />
+                            <IconHeart filled={isFavorite} />
                           </button>
                         </Link>
 
-                        <div className="flex flex-col justify-between p-6 lg:p-7">
-                          <div>
-                            <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
-                              <div>
-                                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#677b92]">{formatDaysAgo(listing.daysAgo)}</p>
-                                <h2 className="mt-2 font-heading text-[42px] font-bold leading-[0.95] tracking-tight text-[#00152a]">
-                                  {listing.title}
-                                </h2>
-                              </div>
-                              <p className="font-numeric text-4xl font-semibold tracking-tight text-[#00152a]">{listing.price}</p>
+                        <div className={styles.listingBody}>
+                          <div className={styles.listingBodyTop}>
+                            <div className={styles.listingMetaLine}>
+                              <p className={styles.listingDays}>
+                                {formatDaysAgo(listing.daysAgo)}
+                              </p>
+                              <span className={styles.listingTypeChip}>
+                                {listing.propertyType}
+                              </span>
                             </div>
 
-                            <p className="mb-4 inline-flex items-center gap-2 text-lg text-[#465970]">
-                              <IconLocation className="h-4.5 w-4.5" />
+                            <h2 className={styles.listingTitle}>
+                              {listing.title}
+                            </h2>
+
+                            <p className={styles.listingPrice}>
+                              {listing.price}
+                            </p>
+
+                            <p className={styles.listingLocation}>
+                              <IconLocation />
                               {listing.location}
                             </p>
 
-                            <div className="mb-7 flex flex-wrap gap-2.5 text-xs font-bold uppercase tracking-[0.16em] text-[#4b5f77]">
-                              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#efebe3] px-3 py-1.5">
-                                <IconBed className="h-4 w-4" />
+                            <div className={styles.listingSpecRow}>
+                              <span className={styles.listingSpecChip}>
+                                <IconBed className={styles.icon16} />
                                 {listing.beds}
                               </span>
-                              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#efebe3] px-3 py-1.5">
-                                <IconBath className="h-4 w-4" />
+                              <span className={styles.listingSpecChip}>
+                                <IconBath className={styles.icon16} />
                                 {listing.baths}
                               </span>
-                              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#efebe3] px-3 py-1.5">
-                                <IconArea className="h-4 w-4" />
+                              <span className={styles.listingSpecChip}>
+                                <IconArea className={styles.icon16} />
                                 {listing.area}
                               </span>
                             </div>
+
+                            {amenityPreview.length > 0 && (
+                              <div className={styles.amenityPreview}>
+                                {amenityPreview.map((amenity) => (
+                                  <span
+                                    key={`${listing.id}-${amenity}`}
+                                    className={styles.amenityChip}
+                                  >
+                                    {amenity}
+                                  </span>
+                                ))}
+                              </div>
+                            )}
                           </div>
 
-                          <div className="flex flex-wrap items-center gap-3">
+                          <div className={styles.listingActions}>
                             <Link
                               href={`/listings/${listing.id}`}
-                              className="rounded-xl bg-[#001c3d] px-5 py-3 text-xs font-bold uppercase tracking-[0.16em] text-white transition hover:bg-[#0e2a4e]"
+                              className={styles.detailsButton}
                             >
                               View Details
                             </Link>
                             <button
                               onClick={() => setNotice(`Tour request started for ${listing.title}`)}
-                              className="rounded-xl bg-[#ffe0d3] px-5 py-3 text-xs font-bold uppercase tracking-[0.16em] text-[#5a1f05] transition hover:bg-[#ffd3c1]"
+                              className={styles.tourButton}
                             >
                               Schedule Tour
                             </button>
                             <button
                               onClick={() => setNotice(`Link copied for ${listing.title}`)}
-                              className="rounded-xl bg-[#ece7df] px-5 py-3 text-xs font-bold uppercase tracking-[0.16em] text-[#445972] transition hover:bg-[#e1dbd2]"
+                              className={styles.shareButton}
                             >
                               Share
                             </button>
@@ -999,60 +1050,88 @@ export default function ListingsPage() {
                 })}
               </div>
             )}
+
+            {filteredListings.length > 0 && totalPages > 1 && (
+              <div className={styles.paginationBar}>
+                <p className={styles.paginationMeta}>
+                  Showing {pageStartLabel}-{pageEndLabel} of {filteredListings.length} listings
+                </p>
+
+                <div className={styles.paginationControls}>
+                  <button
+                    onClick={() => goToPage(safeCurrentPage - 1)}
+                    disabled={safeCurrentPage === 1}
+                    className={styles.paginationArrow}
+                  >
+                    Previous
+                  </button>
+
+                  {visiblePageNumbers.map((pageNumber) => (
+                    <button
+                      key={pageNumber}
+                      onClick={() => goToPage(pageNumber)}
+                      className={`${styles.paginationNumber} ${safeCurrentPage === pageNumber ? styles.paginationNumberActive : ""}`}
+                    >
+                      {pageNumber}
+                    </button>
+                  ))}
+
+                  <button
+                    onClick={() => goToPage(safeCurrentPage + 1)}
+                    disabled={safeCurrentPage === totalPages}
+                    className={styles.paginationArrow}
+                  >
+                    Next
+                  </button>
+                </div>
+              </div>
+            )}
           </section>
 
-          <section className="relative hidden self-start lg:sticky lg:top-28 lg:block lg:h-[calc(100vh-8.5rem)]">
-            <div className="absolute inset-0 overflow-hidden rounded-2xl bg-[#dce9f8]">
+          <section className={styles.mapSection}>
+            <div className={styles.mapSurface}>
               <img
-                className="h-full w-full object-cover opacity-90 saturate-150 brightness-105 transition-transform duration-300"
+                className={styles.mapImage}
                 style={{ transform: `scale(${mapZoom})` }}
-                alt="Stylized architectural map view of a high-end coastal neighborhood"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4TmCVUmj_6A9vzy4kAgnw63NrDPldXZUMvyPrn4z6suWF1NN0NEn-eAGi9E1PiFwkUIyLaNt7Y4VAw8AmufCDTRQp-Sth0-KvlgKqsvwDojLANhHeisI6t0Y4aul5aa-J96WtgeY-dOTmMYaQ4NAAwj3pqzfypI0LhLEOJUVSo2JsFECdeiTMIyw5eTpKWKwcLdHJQjMP6YKK2ejNtEVMIrorOv1advB2hXjD1udw9q2082JRoMZ4Wf7NGqL7Q1EP2UeRrsbOPBSX"
+                alt={activeMapListing ? `Map spotlight for ${activeMapListing.title}` : "Property map spotlight"}
+                src={activeMapBackgroundImage}
               />
-              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_18%,rgba(123,196,255,0.26),transparent_42%),radial-gradient(circle_at_82%_78%,rgba(18,201,175,0.2),transparent_38%)]" />
+              <div className={styles.mapOverlay} />
 
               {mapListings.map((listing) => {
-                const isActive = listing.id === activeMapListingId;
+                const isActive = listing.id === resolvedMapListingId;
                 return (
-                  <div key={listing.id} className="absolute" style={{ top: listing.mapTop, left: listing.mapLeft }}>
+                  <div key={listing.id} className={styles.mapPinWrap} style={{ top: listing.mapTop, left: listing.mapLeft }}>
                     <button
                       onClick={() => {
                         setActiveMapListingId(listing.id);
                         setShowMapCard(true);
                       }}
-                      className={`relative rounded-full px-3 py-1.5 text-xs font-bold shadow-lg transition-transform hover:scale-110 ${
-                        isActive
-                          ? "bg-[#001c3d] text-white shadow-2xl"
-                          : "bg-[#fff4e7] text-[#8b3a04]"
-                      }`}
+                      className={`${styles.mapPin} ${isActive ? styles.mapPinActive : styles.mapPinInactive}`}
                     >
                       {formatPinPrice(listing.priceValue)}
                       <span
-                        className={`absolute -bottom-1 left-1/2 h-2 w-2 -translate-x-1/2 rotate-45 ${
-                          isActive
-                            ? "bg-[#001c3d]"
-                            : "bg-[#fff4e7]"
-                        }`}
+                        className={`${styles.mapPinCaret} ${isActive ? styles.mapPinCaretActive : styles.mapPinCaretInactive}`}
                       />
                     </button>
                   </div>
                 );
               })}
 
-              <div className="absolute bottom-7 right-6 flex flex-col gap-2">
+              <div className={styles.mapControls}>
                 <button
                   onClick={() => setMapZoom((current) => Math.min(current + 0.08, 1.45))}
-                  className="flex h-12 w-12 items-center justify-center rounded-lg bg-white/95 text-[#001c3d] shadow-xl transition-colors hover:bg-[#001c3d] hover:text-white"
+                  className={styles.mapControlButton}
                   aria-label="Zoom in"
                 >
-                  <IconPlus className="h-4.5 w-4.5" />
+                  <IconPlus />
                 </button>
                 <button
                   onClick={() => setMapZoom((current) => Math.max(current - 0.08, 1))}
-                  className="flex h-12 w-12 items-center justify-center rounded-lg bg-white/95 text-[#001c3d] shadow-xl transition-colors hover:bg-[#001c3d] hover:text-white"
+                  className={styles.mapControlButton}
                   aria-label="Zoom out"
                 >
-                  <IconMinus className="h-4.5 w-4.5" />
+                  <IconMinus />
                 </button>
                 <button
                   onClick={() => {
@@ -1062,26 +1141,26 @@ export default function ListingsPage() {
                     setShowMapCard(true);
                     setMapZoom(1);
                   }}
-                  className="mt-4 flex h-12 w-12 items-center justify-center rounded-lg bg-white/95 text-[#001c3d] shadow-xl transition-colors hover:bg-[#001c3d] hover:text-white"
+                  className={`${styles.mapControlButton} ${styles.mapControlReset}`}
                   aria-label="Reset map focus"
                 >
-                  <IconTarget className="h-4.5 w-4.5" />
+                  <IconTarget />
                 </button>
               </div>
             </div>
 
-            {showMapCard && activeMapListing && (
-              <div className="absolute bottom-6 left-1/2 flex w-[90%] -translate-x-1/2 gap-4 rounded-xl border border-[#cfd7e1]/35 bg-white/96 p-4 shadow-2xl backdrop-blur">
+            {isMapCardVisible && activeMapListing && (
+              <div className={styles.mapCard}>
                 <img
-                  className="h-24 w-24 rounded-lg object-cover"
+                  className={styles.mapCardImage}
                   alt={`Preview for ${activeMapListing.title}`}
                   src={activeMapListing.image}
                 />
 
-                <div className="flex flex-1 flex-col justify-center">
-                  <h4 className="font-heading text-lg font-bold leading-tight text-[#001c3d]">{activeMapListing.title}</h4>
-                  <p className="mt-1 text-xs font-semibold text-[#4e6076]">{activeMapListing.price}</p>
-                  <div className="mt-2 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.15em] text-[#6a7b8f]">
+                <div className={styles.mapCardContent}>
+                  <h4 className={styles.mapCardTitle}>{activeMapListing.title}</h4>
+                  <p className={styles.mapCardPrice}>{activeMapListing.price}</p>
+                  <div className={styles.mapCardMeta}>
                     <span>{activeMapListing.beds} Beds</span>
                     <span>{activeMapListing.baths} Baths</span>
                   </div>
@@ -1089,10 +1168,10 @@ export default function ListingsPage() {
 
                 <button
                   onClick={() => setShowMapCard(false)}
-                  className="self-start text-[#8a97aa] transition-colors hover:text-[#001c3d]"
+                  className={styles.mapCardCloseButton}
                   aria-label="Close map card"
                 >
-                  <IconClose className="h-4.5 w-4.5" />
+                  <IconClose />
                 </button>
               </div>
             )}
@@ -1100,36 +1179,34 @@ export default function ListingsPage() {
         </div>
       </main>
 
-      <nav className="fixed bottom-4 left-1/2 z-30 flex w-[min(94vw,420px)] -translate-x-1/2 items-center justify-between rounded-full bg-[#00152a] px-4 py-2 text-white shadow-2xl lg:hidden">
+      <nav className={styles.mobileNav}>
         <button
           onClick={() => setNotice("Open desktop view for full filters")}
-          className="flex min-w-16 flex-col items-center rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em]"
+          className={styles.mobileNavButton}
         >
-          <IconFilter className="h-5 w-5" />
-          <span>Filters</span>
+          <IconFilter />
+          <span className={styles.mobileNavLabel}>Filters</span>
         </button>
         <button
           onClick={() => setNotice("Map mode is active on desktop")}
-          className="flex min-w-16 flex-col items-center rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em]"
+          className={styles.mobileNavButton}
         >
-          <IconMap className="h-5 w-5" />
-          <span>Map</span>
+          <IconMap />
+          <span className={styles.mobileNavLabel}>Map</span>
         </button>
         <button
           onClick={toggleSavedFilter}
-          className={`flex min-w-16 flex-col items-center rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] ${
-            savedOnly ? "bg-white/20" : ""
-          }`}
+          className={`${styles.mobileNavButton} ${savedOnly ? styles.mobileNavButtonActive : ""}`}
         >
-          <IconHeart className="h-5 w-5" filled={savedOnly} />
-          <span>Saved</span>
+          <IconHeart filled={savedOnly} />
+          <span className={styles.mobileNavLabel}>Saved</span>
         </button>
         <button
           onClick={() => setNotice("Messaging opens from the workspace panel")}
-          className="flex min-w-16 flex-col items-center rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em]"
+          className={styles.mobileNavButton}
         >
-          <IconChat className="h-5 w-5" />
-          <span>Message</span>
+          <IconChat />
+          <span className={styles.mobileNavLabel}>Message</span>
         </button>
       </nav>
     </div>

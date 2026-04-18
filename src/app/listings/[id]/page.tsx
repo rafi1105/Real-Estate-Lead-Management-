@@ -2,6 +2,7 @@ import mongoose from "mongoose";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { SiteHeader } from "@/components/common/SiteHeader";
 import { connectToDatabase } from "@/lib/mongodb";
 import { ListingModel } from "@/models/Listing";
 import { PropertyModel } from "@/models/Property";
@@ -481,55 +482,7 @@ export default async function ListingDetailPage({ params }: PageProps) {
 
   return (
     <div className="bg-[#fdf9f3] font-body text-[#1c1c18]">
-      <nav className="fixed top-0 z-50 w-full bg-[#fdf9f3]/82 backdrop-blur-xl">
-        <div className="mx-auto flex h-20 w-full max-w-screen-2xl items-center justify-between px-4 md:px-8">
-          <Link href="/" className="font-heading text-2xl font-bold tracking-tight text-[#00152a]">
-            Architectural Curator
-          </Link>
-
-          <div className="hidden items-center gap-8 md:flex lg:gap-10">
-            <Link
-              href="/"
-              className="border-b-2 border-[#00152a] pb-1 font-heading font-semibold tracking-tight text-[#00152a]"
-            >
-              Discover
-            </Link>
-            <Link
-              href="/listings"
-              className="font-heading font-medium tracking-tight text-slate-500 transition-colors hover:text-[#00152a]"
-            >
-              Collections
-            </Link>
-            <Link
-              href="/neighborhoods"
-              className="rounded-full px-4 py-1.5 text-slate-600 transition-colors hover:bg-white/65 hover:text-[#00152a]"
-            >
-              Neighborhoods
-            </Link>
-            <Link
-              href="/workspace"
-              className="font-heading font-medium tracking-tight text-slate-500 transition-colors hover:text-[#00152a]"
-            >
-              Intelligence
-            </Link>
-          </div>
-
-          <div className="flex items-center gap-3 md:gap-4">
-            <Link
-              href="/workspace"
-              className="hidden px-4 py-2 text-sm font-medium text-slate-500 transition-all hover:text-[#00152a] lg:block"
-            >
-              Agent Portal
-            </Link>
-            <Link
-              href="/auth/register"
-              className="rounded-lg bg-[#00152a] px-5 py-3 text-xs font-semibold tracking-tight text-white transition-transform duration-200 hover:scale-95 md:px-6 md:text-sm"
-            >
-              List Property
-            </Link>
-          </div>
-        </div>
-      </nav>
+      <SiteHeader activePath="/listings" />
 
       <main className="mx-auto max-w-screen-2xl px-4 pb-20 pt-24 md:px-8">
         <section className="mb-12 grid grid-cols-1 gap-3 md:grid-cols-[2fr_1fr] md:grid-rows-[300px_300px]">
